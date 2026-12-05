@@ -35,10 +35,12 @@ jobs:
         run: |
           git config user.name  "mal-card-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add profile.png fonts
+          git add profile.png fonts covers.css
           if git diff --cached --quiet; then
             echo "No list changes."
           else
             git commit -m "Update profile card"
             git push
+            # jsDelivr serves covers.css to the MAL list; tell it to fetch the new version
+            curl -s "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/covers.css" || true
           fi

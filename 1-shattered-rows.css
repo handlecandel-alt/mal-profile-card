@@ -1,0 +1,55 @@
+/* Shattered rows: dark glass rows with covers, typewriter headings */
+@import url(https://fonts.googleapis.com/css2?family=Special+Elite&family=Poppins:wght@400;600&display=swap);
+
+body {
+  background: #0a0c10 url(https://raw.githubusercontent.com/handlecandel-alt/mal-profile-card/main/list-bg.jpg) center / cover fixed !important;
+  color: #d9dce2 !important;
+  font-family: Poppins, "Segoe UI", sans-serif !important;
+}
+a, a:visited { color: #e8eaf0 !important; }
+a:hover { color: #ff4655 !important; }
+
+#mal_control_strip { background: rgba(4, 5, 8, .92) !important; border-bottom: 1px solid rgba(255,255,255,.35); }
+#mal_control_strip td, #mal_control_strip a { color: #e8eaf0 !important; }
+
+#list_surround { width: 960px !important; margin: 26px auto 60px !important; }
+#list_surround table { background: transparent !important; border: 0 !important; }
+
+/* status tabs */
+.status_selected, .status_not_selected {
+  background: rgba(6, 7, 10, .85) !important; border: 1px solid rgba(255,255,255,.35) !important;
+  font-family: "Special Elite", monospace !important; letter-spacing: .5px; padding: 8px 0 !important;
+}
+.status_selected { background: #e8eaf0 !important; }
+.status_selected a { color: #0a0c10 !important; }
+
+/* section titles: Watching / Completed / ... */
+.header_title {
+  display: inline-block; margin: 28px 0 8px; padding: 6px 22px !important;
+  background: rgba(5, 6, 8, .92) !important; border: 1px solid #e8eaf0;
+  font-family: "Special Elite", monospace !important; font-size: 22px !important; color: #f2f2f4 !important;
+}
+.header_title span { color: #f2f2f4 !important; }
+
+/* column headings */
+.table_header { background: rgba(0,0,0,.75) !important; color: #9aa0ab !important; font-size: 11px !important;
+  text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,.25) !important; padding: 8px 4px !important; }
+.table_header a { color: #9aa0ab !important; }
+
+/* rows */
+.td1, .td2 {
+  background: rgba(14, 16, 22, .78) !important; color: #d9dce2 !important;
+  border-bottom: 1px solid rgba(255,255,255,.07) !important; padding: 8px 6px !important; vertical-align: middle !important;
+  transition: background .15s;
+}
+.td2 { background: rgba(20, 23, 30, .78) !important; }
+table:hover > tbody > tr > .td1, table:hover > tbody > tr > .td2 { background: rgba(40, 44, 56, .88) !important; }
+
+a.animetitle { display: flex !important; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+a.animetitle::before {
+  content: ""; flex: 0 0 46px; height: 66px; background: #222 center / cover no-repeat;
+  border: 1px solid rgba(255,255,255,.55); box-shadow: 0 3px 10px rgba(0,0,0,.6);
+}
+.score-label { font-weight: 600; }
+.score-10, .score-9 { color: #ff4655 !important; }
+.category_totals { background: rgba(0,0,0,.7) !important; color: #8d93a0 !important; padding: 8px !important; font-size: 11px; }

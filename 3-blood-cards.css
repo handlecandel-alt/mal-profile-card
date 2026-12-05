@@ -8,6 +8,9 @@ body {
 body::before { content: ""; position: fixed; inset: 0; background: rgba(60, 0, 8, .35); pointer-events: none; z-index: -1; }
 a, a:visited { color: #f1eded !important; }
 a:hover { color: #ff3344 !important; }
+a, a:hover, a:visited { text-decoration: none !important; }
+#mal_control_strip a { text-decoration: underline !important; }
+.td1 small a, .td2 small a { color: #8a8285 !important; font-size: 10px; }
 #mal_control_strip { background: #050506 !important; border-bottom: 2px solid #b3101d; }
 #mal_control_strip td, #mal_control_strip a { color: #f1eded !important; }
 

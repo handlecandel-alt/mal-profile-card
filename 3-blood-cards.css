@@ -1,4 +1,4 @@
-/* Blood cards: wide rows with big covers, black + red, rough marker headings */
+﻿/* Blood cards: wide rows with big covers, black + red, rough marker headings */
 @import url(https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;600&display=swap);
 
 body {
@@ -17,7 +17,7 @@ a:hover { color: #ff3344 !important; }
 .status_selected, .status_not_selected { background: #0b0b0d !important; border: 0 !important; border-bottom: 2px solid #333 !important; padding: 9px 0 !important; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; }
 .status_selected { border-bottom-color: #d4142a !important; }
 
-.header_title { margin: 30px 0 10px; padding: 0 !important; font-family: "Permanent Marker", cursive !important; font-size: 30px !important; }
+.header_title { margin: 30px 0 10px; padding: 0 !important; font-family: "Permanent Marker", Impact, "Arial Black", sans-serif !important; font-size: 30px !important; }
 .header_title span { color: #f1eded !important; border-bottom: 3px solid #d4142a; padding: 0 6px; text-shadow: 3px 3px 0 #000; }
 
 #list_surround table:has(> tbody > tr > .table_header) { display: none !important; }
@@ -28,9 +28,10 @@ a:hover { color: #ff3344 !important; }
   border-left: 4px solid #d4142a !important; box-shadow: 0 4px 16px rgba(0,0,0,.7); }
 #list_surround > table:has(a.animetitle):hover { background: rgba(40, 6, 12, .92) !important; }
 .td1, .td2 { background: transparent !important; color: #cfc9ca !important; border: 0 !important; padding: 10px 8px !important; vertical-align: middle !important; }
-#list_surround > table:has(a.animetitle) td:first-child { font-family: "Permanent Marker", cursive; color: #d4142a !important; font-size: 18px; text-align: center; }
+#list_surround > table:has(a.animetitle) td:first-child { font-family: "Permanent Marker", Impact, "Arial Black", sans-serif; color: #d4142a !important; font-size: 18px; text-align: center; }
 
 a.animetitle { display: flex !important; align-items: center; gap: 16px; font-size: 15px; font-weight: 600; }
 a.animetitle::before { content: ""; flex: 0 0 64px; height: 92px; background: #1a1a1d center / cover no-repeat; box-shadow: 0 0 0 1px #d4142a, 4px 4px 0 #000; }
 .score-label { font-size: 16px; font-weight: 600; }
 .score-10, .score-9, .score-8 { color: #ff3344 !important; }
+

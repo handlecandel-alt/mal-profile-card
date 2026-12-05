@@ -18,6 +18,7 @@
   },
 
   "background_style": "psycho_shatter",
+  "list_theme": "3-blood-cards.css",
   "background_image": "",
   "output": "profile.png"
 }

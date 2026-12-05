@@ -772,15 +772,38 @@ def write_covers_css(cfg):
             for e in data:
                 img = e.get(f"{kind}_image_path", "")
                 if img:
+                    # MAL list CSS only allows url()s that end in .jpg/.png/.gif -> no "?s=" query
                     rules.append(f'a.animetitle[href*="/{kind}/{e[kind + "_id"]}/"]::before'
-                                 f'{{background-image:url({img})}}')
+                                 f'{{background-image:url({full_size_image(img)})}}')
             if len(data) < 300:
                 break
             off += 300
     rules.sort()
-    (ROOT / "covers.css").write_text("/* auto-generated - do not edit */\n" + "\n".join(rules) + "\n",
-                                     encoding="utf-8")
+    covers = "\n".join(rules) + "\n"
+    (ROOT / "covers.css").write_text("/* auto-generated - do not edit */\n" + covers, encoding="utf-8")
     print("covers.css:", len(rules), "rules")
+
+    # Full CSS to paste into MAL (List Style Design -> Advanced CSS). Visitors don't get
+    # @import, so the covers are written inline as well.
+    theme_name = cfg.get("list_theme")
+    if theme_name:
+        for p in (ROOT / "list-themes" / theme_name, ROOT / theme_name):
+            if p.exists():
+                theme = p.read_text(encoding="utf-8-sig")
+                break
+        else:
+            return
+        owner_repo = os.environ.get("GITHUB_REPOSITORY", "")
+        if owner_repo:
+            owner, repo = owner_repo.split("/")
+            imp = f"@import url(https://{owner.lower()}.github.io/{repo}/covers.css);\n"
+            lines = theme.split("\n")
+            last_import = max(i for i, l in enumerate(lines) if l.startswith("@import")) if any(
+                l.startswith("@import") for l in lines) else -1
+            lines.insert(last_import + 1, imp.rstrip("\n"))
+            theme = "\n".join(lines)
+        (ROOT / "mal-list-css.txt").write_text(theme.rstrip() + "\n\n/* covers */\n" + covers, encoding="utf-8")
+        print("mal-list-css.txt written")
 
 
 # --------------------------------------------------------------------------- main

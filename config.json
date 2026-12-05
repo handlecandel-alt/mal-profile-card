@@ -6,11 +6,11 @@
   "covers_per_section": 10,
   "covers_per_row": 5,
 
-  "only_airing_in_watching": true,
+  "only_airing_in_watching": false,
   "only_publishing_in_reading": true,
 
   "labels": {
-    "watching": "Watching this season",
+    "watching": "Watching right now",
     "completed_anime": "Last completed anime",
     "reading": "Publishing manga",
     "completed_manga": "Last completed manga",

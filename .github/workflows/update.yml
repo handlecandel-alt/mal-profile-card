@@ -1,0 +1,44 @@
+name: Update MAL profile card
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes
+  workflow_dispatch:          # "Run workflow" button for an instant update
+  push:
+    paths: ["config.json", "generate.py", "background.*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mal-card
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pillow
+
+      - name: Draw profile.png
+        env:
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+        run: python generate.py
+
+      - name: Commit if it changed
+        run: |
+          git config user.name  "mal-card-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add profile.png fonts
+          if git diff --cached --quiet; then
+            echo "No list changes."
+          else
+            git commit -m "Update profile card"
+            git push
+          fi

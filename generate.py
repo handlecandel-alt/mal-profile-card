@@ -757,6 +757,32 @@ def render(cfg, sections, images):
     return out
 
 
+# --------------------------------------------------------------------------- list covers
+
+def write_covers_css(cfg):
+    """covers.css: one rule per show so the classic MAL list can show cover art.
+    The MAL list CSS @imports this file, so new shows get covers automatically."""
+    user = urllib.parse.quote(cfg["username"])
+    rules = []
+    for kind in ("anime", "manga"):
+        off = 0
+        while True:
+            url = f"https://myanimelist.net/{kind}list/{user}/load.json?status=7&offset={off}"
+            data = json.loads(http_get(url))
+            for e in data:
+                img = e.get(f"{kind}_image_path", "")
+                if img:
+                    rules.append(f'a.animetitle[href*="/{kind}/{e[kind + "_id"]}/"]::before'
+                                 f'{{background-image:url({img})}}')
+            if len(data) < 300:
+                break
+            off += 300
+    rules.sort()
+    (ROOT / "covers.css").write_text("/* auto-generated - do not edit */\n" + "\n".join(rules) + "\n",
+                                     encoding="utf-8")
+    print("covers.css:", len(rules), "rules")
+
+
 # --------------------------------------------------------------------------- main
 
 def main():
@@ -787,6 +813,11 @@ def main():
         for label, items in block:
             print(f"{label}: {len(items)}")
     print("saved", out, img.size)
+
+    try:
+        write_covers_css(cfg)
+    except Exception as e:  # noqa: BLE001  (never let covers break the card)
+        print("covers.css skipped:", e)
 
 
 if __name__ == "__main__":

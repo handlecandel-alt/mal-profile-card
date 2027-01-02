@@ -266,6 +266,7 @@ a.animetitle[href*="/anime/55888/"]::before{background-image:url(https://cdn.mya
 a.animetitle[href*="/anime/56784/"]::before{background-image:url(https://cdn.myanimelist.net/images/anime/1595/144074.jpg)}
 a.animetitle[href*="/anime/57/"]::before{background-image:url(https://cdn.myanimelist.net/images/anime/11/11636.jpg)}
 a.animetitle[href*="/anime/57334/"]::before{background-image:url(https://cdn.myanimelist.net/images/anime/1584/143719.jpg)}
+a.animetitle[href*="/anime/57433/"]::before{background-image:url(https://cdn.myanimelist.net/images/anime/1823/149858.jpg)}
 a.animetitle[href*="/anime/57555/"]::before{background-image:url(https://cdn.myanimelist.net/images/anime/1763/150638.jpg)}
 a.animetitle[href*="/anime/58125/"]::before{background-image:url(https://cdn.myanimelist.net/images/anime/1716/142633.jpg)}
 a.animetitle[href*="/anime/58390/"]::before{background-image:url(https://cdn.myanimelist.net/images/anime/1509/148453.jpg)}
